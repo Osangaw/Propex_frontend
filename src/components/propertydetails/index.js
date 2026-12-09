@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState, useCallback, useMemo } from "react";
 import { useParams, Link, useNavigate, useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -64,7 +64,10 @@ const PropertyDetails = () => {
     return typeof item === "string" ? item : item.img || "/placeholder.jpg";
   };
 
-  const images = Array.isArray(productDetails?.images) ? productDetails.images : [];
+const images = useMemo(
+  () => (Array.isArray(productDetails?.images) ? productDetails.images : []),
+  [productDetails?.images]
+);
 
   useEffect(() => {
     dispatch(getProductDetailsById({ params: { id } }));
