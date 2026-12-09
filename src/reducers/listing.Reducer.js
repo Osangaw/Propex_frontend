@@ -11,7 +11,7 @@ const initState = {
   bookmarkIds: [],
 };
 
-export default (state = initState, action) => {
+const listingReducer = (state = initState, action) => {
   switch (action.type) {
     case listingConstants.CREATELISTING_REQUEST:
     case listingConstants.GET_ALL_LISTINGS_REQUEST:
@@ -116,6 +116,7 @@ export default (state = initState, action) => {
         message: "",
         error: null,
       };
+
     case listingConstants.GET_BOOKMARKS_SUCCESS:
       return {
         ...state,
@@ -137,3 +138,5 @@ export default (state = initState, action) => {
       return state;
   }
 };
+
+export default listingReducer;

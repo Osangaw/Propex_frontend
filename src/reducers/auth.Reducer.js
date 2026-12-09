@@ -14,8 +14,7 @@ const initialState = {
   message: "",
 };
 
-
-export default (state = initialState, action) => {
+const authReducer = (state = initialState, action) => {
   switch (action.type) {
     // --- LOGIN ---
     case authConstants.LOGIN_REQUEST:
@@ -30,10 +29,10 @@ export default (state = initialState, action) => {
         error: null,
       };
     case authConstants.LOGIN_FAILURE:
-      return { 
-        ...state, 
-        authenticating: false, 
-        error: action.payload.error // Server error: "Invalid password" or "User not found"
+      return {
+        ...state,
+        authenticating: false,
+        error: action.payload.error, // Server error: "Invalid password" or "User not found"
       };
 
     // --- SIGNUP ---
@@ -47,10 +46,10 @@ export default (state = initialState, action) => {
         error: null,
       };
     case authConstants.SIGNUP_FAILURE:
-      return { 
-        ...state, 
-        loading: false, 
-        error: action.payload.error // Server error: "Email already exists"
+      return {
+        ...state,
+        loading: false,
+        error: action.payload.error, // Server error: "Email already exists"
       };
 
     // --- LOGOUT ---
@@ -61,3 +60,5 @@ export default (state = initialState, action) => {
       return state;
   }
 };
+
+export default authReducer;
