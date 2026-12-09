@@ -1,5 +1,7 @@
 # Propex.ng — Frontend
 
+**Live Demo:** [https://propex-frontend-seven.vercel.app](https://propex-frontend-seven.vercel.app)
+
 Web client for **Propex.ng**, a Nigerian real estate platform for discovering verified residential, commercial, and land listings, bookmarking properties, and connecting directly with listing agents.
 
 ## Features
